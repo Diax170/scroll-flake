@@ -1,8 +1,5 @@
 {
-  lib,
-
   sway-unwrapped, # sway from nixpkgs which will be overridden
-  json_c, # the old json_c from nixpkgs
 
   # dependencies
   glslang,
@@ -20,7 +17,6 @@
   readline,
 
   src, # source of scroll, supplied on our own
-  new-json_c, # the new json_c, supplied on our own
 }:
 sway-unwrapped.overrideAttrs (old: {
   inherit src;
@@ -34,14 +30,14 @@ sway-unwrapped.overrideAttrs (old: {
   passthru.providedSessions = [ "scroll" ];
   patches = [ ];
 
-  nativeBuildInputs = old.nativeBuildInputs ++ ([
+  nativeBuildInputs = old.nativeBuildInputs ++ [
     glslang
     lcms
     hwdata
     libliftoff
-  ]);
+  ];
 
-  buildInputs = (lib.remove json_c old.buildInputs) ++ ([
+  buildInputs = old.buildInputs ++ [
     lua54Packages.lua
     vulkan-loader
     xwayland
@@ -53,6 +49,5 @@ sway-unwrapped.overrideAttrs (old: {
     libliftoff
     libgbm
     readline
-    new-json_c
-  ]);
+  ];
 })
