@@ -30,9 +30,7 @@
         let
           # look at the package definitions in nixpkgs for a better view of what's happening
           mkScroll = src: pkgs.callPackage ./packages/scroll-unwrapped.nix { inherit src; };
-
-          wrap = unwrapped: pkgs.callPackage ./packages/scroll.nix { inherit unwrapped; };
-
+          wrap = unwrapped: pkgs.sway.override { sway-unwrapped = unwrapped; };
           mkOptionsDoc = module: pkgs.callPackage ./packages/options-doc.nix { inherit module; };
         in
         rec {
