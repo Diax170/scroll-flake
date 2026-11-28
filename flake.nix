@@ -4,6 +4,11 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
+    json_c = {
+      url = "github:json-c/json-c";
+      flake = false;
+    };
+
     scroll-stable = {
       url = "github:dawsers/scroll?ref=refs/tags/1.12.21";
       flake = false;
@@ -18,19 +23,21 @@
   outputs =
     inputs@{ self, nixpkgs, ... }:
     let
+      inherit (nixpkgs) lib;
       forAllSystems =
         callback:
-        nixpkgs.lib.genAttrs [ "x86_64-linux" "aarch64-linux" ] (
-          system: callback nixpkgs.legacyPackages.${system}
-        );
+        lib.genAttrs [ "x86_64-linux" "aarch64-linux" ] (system: callback nixpkgs.legacyPackages.${system});
     in
     rec {
       packages = forAllSystems (
         pkgs:
         let
+          new-json_c = pkgs.callPackage ./packages/json_c.nix { src = inputs.json_c; };
+
           # look at the package definitions in nixpkgs for a better view of what's happening
-          mkScroll = src: pkgs.callPackage ./packages/scroll-unwrapped.nix { inherit src; };
+          mkScroll = src: pkgs.callPackage ./packages/scroll-unwrapped.nix { inherit src new-json_c; };
           wrap = unwrapped: pkgs.sway.override { sway-unwrapped = unwrapped; };
+
           mkOptionsDoc = module: pkgs.callPackage ./packages/options-doc.nix { inherit module; };
         in
         rec {
