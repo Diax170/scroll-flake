@@ -3,4 +3,5 @@
 json_c.overrideAttrs (old: {
   inherit src;
   version = old.version + "-git";
+  patches = [ ];
 })
