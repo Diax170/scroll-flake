@@ -10,7 +10,7 @@
     };
 
     scroll-stable = {
-      url = "github:dawsers/scroll?ref=refs/tags/1.12.21";
+      url = "github:dawsers/scroll?ref=refs/tags/1.12.22";
       flake = false;
     };
 
