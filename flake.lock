@@ -43,11 +43,11 @@
     "scroll-git": {
       "flake": false,
       "locked": {
-        "lastModified": 1796404634,
-        "narHash": "sha256-StRvWiN2aO/WUzbms5JH46hO9FsOPcriQKat2gJVCro=",
+        "lastModified": 1796489683,
+        "narHash": "sha256-Mf6+rEnuwL4dz1EAyEYMf4eJ96SYRX/JqaEBxy6z0xY=",
         "owner": "dawsers",
         "repo": "scroll",
-        "rev": "9a38fa262009e5dac5ac260a4d9cedbe80e8891b",
+        "rev": "e00fb104845bd9cbf2b4b225eee278d6390c5377",
         "type": "github"
       },
       "original": {
