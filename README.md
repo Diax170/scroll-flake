@@ -14,7 +14,8 @@ This flake contains NixOS packages & modules for [scroll](https://github.com/daw
 This concept should be already familiar to users of PaperWM, Karousel, niri and other projects. If not, however, you can watch this great video by Brodie Robertson explaining it [here](https://www.youtube.com/watch?v=r0JUm77inIA).
 
 ## Installation
-To get started, just simply add the repository to your flake inputs:
+
+To get started, simply add the repository to your flake inputs:
 
 ```nix
 {
@@ -32,9 +33,10 @@ To get started, just simply add the repository to your flake inputs:
 ```
 
 > [!NOTE]
-> In case of a GitHub outage / provacy concerns / etc. a Codeberg mirror can be found [here](https://codeberg.org/OliMoli/scroll-flake).
+> In case of a GitHub outage / privacy concerns / etc. a Codeberg mirror can be found [here](https://codeberg.org/OliMoli/scroll-flake).
 
 ## NixOS Module
+
 A NixOS module is available that provides an easy way to enable scroll, and additionally configure some basic options.
 
 If you wish to use it, you need to first import the scroll-flake module in your NixOS configuration's flake:
@@ -101,19 +103,36 @@ Now, you can use the scroll module anywhere in your configuration! Here's an exa
     alsa.enable = true;
     alsa.support32Bit = true;
   };
+
+  # Enable XDG for screencasting
+  xdg.portal = {
+    enable = true;
+    extraPortals = [pkgs.xdg-desktop-portal-gtk]
+    wlr = {
+      enable = true;
+      # don't set these if using an advanced picker (read more below)
+      settings.screencast = {
+        chooser_type = "simple";
+        chooser_cmd = "${pkgs.slurp}/bin/slurp -f 'Monitor: %o' -or";
+      };
+    };
+  };
 }
 ```
+
 > [!NOTE]
 > The NixOS module automatically installs [some packages](modules/nixos.nix#L127), such as portals, but also programs like kitty or pulseaudio. If you don't want to use them, override the `programs.scroll.extraPackages` option with whatever packages you'd like to be installed instead.
 
 All available options are listed [here](docs/OS-OPTIONS.md).
 
 ## Home Manager module
+
 > [!NOTE]
 > The Home Manager is a work in progress.
 > Please report any bugs or feature requests on the Issues page.
 
 A Home Manager module is available. Enable it by adding it to your flake:
+
 ```nix
 {
   # ... rest of your flake
@@ -154,6 +173,7 @@ A Home Manager module is available. Enable it by adding it to your flake:
 All available options are listed [here](docs/HM-OPTIONS.md).
 
 ## UWSM
+
 Add the following snippet to your configuration to integrate scroll with the Universal Wayland Session Manager:
 
 ```nix
@@ -177,33 +197,17 @@ Add the following snippet to your configuration to integrate scroll with the Uni
 
 This will install UWSM and create a desktop entry accessible by your display manager.
 
-## Starting from command line
+To start scroll with UWSM manually:
 
-### Normally
+```sh
+# the -F is important!
+$ uwsm start -F scroll
 ```
-$ scroll
-```
-
-### With UWSM
-If you want to start Scroll with UWSM manually, use the `-F` flag or provide a full path to the `scroll` executable.
-
-Correct:
-- `uwsm start -F scroll` (recommended, enforces full path)
-- `uwsm start /run/current-system/sw/bin/scroll`
-- `uwsm start "$(which scroll)"`
-
-Incorrect:
-- `uwsm start scroll`
-- `uwsm start scroll.desktop`
-
-Don't run the desktop entry because it doesn't contain an absolute path (`Exec=scroll`), causing UWSM to fail. Typing `scroll` alone into UWSM automatically expands it to `scroll.desktop`.
-
-
-## Customization
 
 ## Package
 
 The input also exposes 5 package names, if you wish to install them manually:
+
 - 📦 `default` — same as "scroll-stable"
 - 📦 `scroll-stable` — the latest tagged release of scroll (currently "1.12.22")
 - 📦 `scroll-git` — the git (master branch) version of scroll
@@ -231,52 +235,54 @@ in
 
 All of the packages get automatically rebased daily at 0:00 UTC.
 
-## Troubleshooting
+## Advanced screencast picker
 
-### Screen cast not working
-Add the following lines to your configuration:
+If you need to screencast individual windows, use this overlay:
+
 ```nix
-{
-  xdg.portal = {
-    enable = true;
-    extraPortals = with pkgs; [
-      xdg-desktop-portal-wlr
-      xdg-desktop-portal-gtk
-    ];
-    wlr = {
-      enable = true;
-      settings.screencast = {
-        chooser_type = "simple";
-        chooser_cmd = "${pkgs.slurp}/bin/slurp -f 'Monitor: %o' -or";
-      };
-    };
-  };
+{ lib, ... }: {
+  nixpkgs.overlays = [
+    (
+      final: prev: {
+        xdg-desktop-portal-wlr = final.symlinkJoin {
+          inherit (prev.xdg-desktop-portal-wlr) name;
+          paths = [prev.xdg-desktop-portal-wlr];
+          buildInputs = [final.makeWrapper];
+          # replace `final.rofi` with a different package as you wish
+          postBuild = ''
+            wrapProgram $out/libexec/xdg-desktop-portal-wlr --prefix PATH ":" ${lib.makeBinPath [final.rofi]}
+          '';
+        };
+      }
+    )
+  ];
 }
 ```
-Ensure [slurp](https://github.com/emersion/slurp) is installed on your system.
 
-You might also need to enable envfs:
-```nix
-  services.envfs.enable = true;
-```
-Also, see the issue below.
+## Troubleshooting
 
 ### Apps (especially Waybar) launching slowly or failing entirely
+
 Add the following line to your Scroll configuration:
+
 ```
 include /etc/scroll/config.d/*
 ```
+
 This configures your environment properly. Read more [here](https://github.com/Alexays/Waybar/issues/2675#issuecomment-3288118070).
 
 ### Other
+
 If you encounter any other problems, let me know by opening a discussion.
 
 ## TODO
+
 - [x] Create a workflow (action) to automatically fetch and update version of stable
-- [ ] Figure out how to set up per-window screen casting
-- [ ] Generate documentation from the NixOS module
+- [x] Figure out how to set up per-window screen casting
+- [x] Generate documentation from the NixOS module
 - [x] Create a Home Manager module
 - [ ] Add formatter script
 
 ## License
+
 This project is licensed under the [MIT License](./LICENSE)
