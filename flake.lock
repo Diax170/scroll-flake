@@ -3,11 +3,11 @@
     "json_c": {
       "flake": false,
       "locked": {
-        "lastModified": 1796269809,
-        "narHash": "sha256-E/OEhOqavZZQam9SZLXHvE9dk5uLVvjcNdyCZeCe/FE=",
+        "lastModified": 1797478798,
+        "narHash": "sha256-UrO+FWnUXDvGd7udjt4O93xkRIGDpGOhFVjEtJ6V3Pk=",
         "owner": "json-c",
         "repo": "json-c",
-        "rev": "114482c954c66b7d421b9cf27684f84b72964c9a",
+        "rev": "51c007087ff0b86f228be5ef918fac6542f7b7c2",
         "type": "github"
       },
       "original": {
@@ -18,11 +18,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1796840808,
-        "narHash": "sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y=",
+        "lastModified": 1797333387,
+        "narHash": "sha256-9v7b6pvlx1WyNgmmyRbquy/NZUev21epOQBK3x6jFUM=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
+        "rev": "0e38b80e89954d74990f056730ca713b6d95cdd6",
         "type": "github"
       },
       "original": {
@@ -43,11 +43,11 @@
     "scroll-git": {
       "flake": false,
       "locked": {
-        "lastModified": 1797044523,
-        "narHash": "sha256-1cFEKtCqsJ7rC/a1PludxGEOVTpSfOgijaAXjGR8/f4=",
+        "lastModified": 1797461737,
+        "narHash": "sha256-vXZHoaT34+xBqbMQOh8lhUAEJbCj0IVXZQPijT1vjZ0=",
         "owner": "dawsers",
         "repo": "scroll",
-        "rev": "7d497eeeffa2f73f0e7d625a14550bdeac6f729a",
+        "rev": "35f3f3c351ea832b4b00a10fbc083bd53b7267d1",
         "type": "github"
       },
       "original": {
