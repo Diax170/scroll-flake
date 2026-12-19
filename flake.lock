@@ -3,11 +3,11 @@
     "json_c": {
       "flake": false,
       "locked": {
-        "lastModified": 1797562751,
-        "narHash": "sha256-CawU9P0BiZGtnJvkNaJZMKYSrOUa4oyYRPG10lNKB+8=",
+        "lastModified": 1797643843,
+        "narHash": "sha256-gW5t2DEpZwqwl1CH8+IUX0YWB/Wt8ws8WZCAOMhdg7U=",
         "owner": "json-c",
         "repo": "json-c",
-        "rev": "2f499914826555b3e0563fb967b6f070806501be",
+        "rev": "cae3940f0ba69a3204a85188959d7ae5d7935f31",
         "type": "github"
       },
       "original": {
@@ -43,11 +43,11 @@
     "scroll-git": {
       "flake": false,
       "locked": {
-        "lastModified": 1797547941,
-        "narHash": "sha256-u3jrxCMieKBXttQu9s4TOpvFmtm+6Q5zqcaUACw/VTQ=",
+        "lastModified": 1797639140,
+        "narHash": "sha256-unl1YtMUldlw+zVKD+HvV2gOlCRw3ipK1oSFx/s/FVc=",
         "owner": "dawsers",
         "repo": "scroll",
-        "rev": "f89c9221b21deb1641591088f7ce0ca42fdc02c6",
+        "rev": "d4f68c3191b6e5e2abf388cd4f076ffd3472e1be",
         "type": "github"
       },
       "original": {
