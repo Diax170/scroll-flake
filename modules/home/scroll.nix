@@ -385,7 +385,6 @@ let
     keybindingDefaultWorkspace
     keybindingsRest
     workspaceOutputStr
-    camelToSnake
     animationSetStr
     listToStr
     ;
@@ -560,7 +559,7 @@ let
             ++ map startupEntryStr startup # startup
             ++ map workspaceOutputStr workspaceOutputAssign # custom mapping
             # Scroll
-            ++ lib.mapAttrsToList (n: v: "animations ${camelToSnake n} ${animationSetStr v}") (
+            ++ lib.mapAttrsToList (n: v: "animations ${lib.hm.strings.toSnakeCase n} ${animationSetStr v}") (
               lib.filterAttrs (_: v: builtins.isAttrs v) animations
             )
           )

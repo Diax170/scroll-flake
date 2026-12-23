@@ -232,14 +232,6 @@ rec {
 
   anyNull = attrs: builtins.any (x: x == null) (builtins.attrValues attrs);
 
-  camelToSnake =
-    s:
-    lib.concatStrings (
-      lib.imap0 (
-        i: c: (if i > 0 && c == lib.toUpper c && c != lib.toLower c then "_" else "") + lib.toLower c
-      ) (lib.stringToCharacters s)
-    );
-
   animationSetStr =
     anim:
     if anim.enable then
